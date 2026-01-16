@@ -1,0 +1,498 @@
+/* ---------- GLOBAL ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  transition: background 0.6s ease, color 0.6s ease;
+}
+
+/* ---------- LIGHT MODE (Morning Sky) ---------- */
+body.light {
+  background: linear-gradient(to bottom, #cbe9ff, #fdfefe);
+  color: #1a2a3a;
+}
+
+/* ---------- DARK MODE (Night Sky with Stars) ---------- */
+body.dark {
+  background:
+    radial-gradient(1px 1px at 20% 30%, white, transparent),
+    radial-gradient(1px 1px at 80% 40%, white, transparent),
+    radial-gradient(1px 1px at 50% 70%, white, transparent),
+    radial-gradient(1px 1px at 10% 80%, white, transparent),
+    linear-gradient(to bottom, #020111, #0a0f2c);
+  color: #e6e6ff;
+}
+
+/* ---------- NAVBAR ---------- */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 50px;
+}
+
+.logo {
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+
+nav a {
+  margin: 0 15px;
+  text-decoration: none;
+  color: inherit;
+  font-weight: 500;
+}
+
+nav button {
+  border: none;
+  background: rgba(255,255,255,0.2);
+  padding: 6px 10px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+/* ---------- HERO ---------- */
+.hero {
+  text-align: center;
+  padding: 100px 20px;
+}
+
+.hero h2 {
+  font-size: 2.8rem;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  font-size: 1.1rem;
+  opacity: 0.85;
+}
+
+/* ---------- BUTTONS ---------- */
+.hero-buttons {
+  margin-top: 30px;
+}
+
+.btn {
+  padding: 12px 26px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 500;
+  margin: 0 10px;
+}
+
+.primary {
+  background: #4da3ff;
+  color: white;
+}
+
+.secondary {
+  border: 2px solid #4da3ff;
+  color: #4da3ff;
+}
+
+/* ---------- FEATURES ---------- */
+.features {
+  display: flex;
+  gap: 25px;
+  padding: 60px 50px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.card {
+  width: 280px;
+  padding: 30px;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.55);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  transition: transform 0.3s;
+}
+
+body.dark .card {
+  background: rgba(20,20,50,0.6);
+}
+
+.card:hover {
+  transform: translateY(-10px);
+}
+
+/* ---------- FOOTER ---------- */
+footer {
+  text-align: center;
+  padding: 25px;
+  opacity: 0.7;
+}
+/* ---------- AUTH PAGE ---------- */
+.auth-container {
+  width: 380px;
+  margin: 120px auto;
+  padding: 40px;
+  border-radius: 20px;
+  text-align: center;
+  backdrop-filter: blur(15px);
+  background: rgba(255, 255, 255, 0.65);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+body.dark .auth-container {
+  background: rgba(15, 20, 60, 0.65);
+}
+
+.auth-container h2 {
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+}
+
+.auth-container p {
+  font-size: 0.95rem;
+  opacity: 0.8;
+  margin-bottom: 25px;
+}
+
+/* ---------- FORM ---------- */
+.auth-form input {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 15px;
+  border-radius: 12px;
+  border: none;
+  outline: none;
+  font-size: 0.95rem;
+}
+
+.auth-form input::placeholder {
+  color: #888;
+}
+
+body.dark .auth-form input {
+  background: rgba(255,255,255,0.1);
+  color: white;
+}
+
+body.dark .auth-form input::placeholder {
+  color: #bbb;
+}
+
+/* ---------- DIVIDER ---------- */
+.divider {
+  margin: 20px 0;
+  opacity: 0.6;
+  font-size: 0.85rem;
+}
+
+/* ---------- THEME TOGGLE ---------- */
+.theme-toggle {
+  position: absolute;
+  top: 20px;
+  right: 25px;
+  border: none;
+  background: rgba(255,255,255,0.3);
+  padding: 8px 12px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+/* ---------- DASHBOARD ---------- */
+.dashboard {
+  padding: 40px 50px;
+}
+
+/* Welcome */
+.welcome {
+  margin-bottom: 30px;
+}
+
+.welcome h2 {
+  font-size: 2rem;
+}
+
+.welcome p {
+  opacity: 0.8;
+}
+
+/* Stats Cards */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+  margin-bottom: 40px;
+}
+
+.stats .card {
+  padding: 25px;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.6);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+body.dark .stats .card {
+  background: rgba(20,20,60,0.6);
+}
+
+.stats h3 {
+  font-size: 1rem;
+  margin-bottom: 10px;
+}
+
+.number {
+  font-size: 2.2rem;
+  font-weight: 600;
+}
+
+/* Tasks */
+.tasks {
+  max-width: 500px;
+  padding: 25px;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.6);
+  backdrop-filter: blur(12px);
+}
+
+body.dark .tasks {
+  background: rgba(20,20,60,0.6);
+}
+
+.tasks ul {
+  list-style: none;
+  margin-top: 15px;
+}
+
+.tasks li {
+  padding: 10px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  background: rgba(255,255,255,0.7);
+}
+
+body.dark .tasks li {
+  background: rgba(255,255,255,0.1);
+}
+
+.tasks li.done {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+/* ---------- PLANNER ---------- */
+.planner {
+  padding: 40px 50px;
+}
+
+.planner h2 {
+  font-size: 2rem;
+  margin-bottom: 5px;
+}
+
+.planner p {
+  opacity: 0.8;
+  margin-bottom: 30px;
+}
+
+/* Form */
+.planner-form {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+
+.planner-form input,
+.planner-form select {
+  padding: 12px;
+  border-radius: 12px;
+  border: none;
+  min-width: 180px;
+}
+
+body.dark .planner-form input,
+body.dark .planner-form select {
+  background: rgba(255,255,255,0.1);
+  color: white;
+}
+
+/* Task List */
+.task-list {
+  max-width: 700px;
+  padding: 25px;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.6);
+  backdrop-filter: blur(12px);
+}
+
+body.dark .task-list {
+  background: rgba(20,20,60,0.6);
+}
+
+.task-list ul {
+  list-style: none;
+  margin-top: 15px;
+}
+
+.task-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.7);
+}
+
+body.dark .task-list li {
+  background: rgba(255,255,255,0.1);
+}
+
+.task-list li.done {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+.task-list button {
+  border: none;
+  background: transparent;
+  font-size: 1rem;
+  cursor: pointer;
+}
+/* ---------- PROGRESS PAGE ---------- */
+.progress-page {
+  padding: 40px 50px;
+  max-width: 800px;
+}
+
+/* Progress Card */
+.progress-card {
+  padding: 30px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.6);
+  backdrop-filter: blur(12px);
+  margin: 30px 0;
+}
+
+body.dark .progress-card {
+  background: rgba(20,20,60,0.6);
+}
+
+/* Progress Bar */
+.progress-bar {
+  width: 100%;
+  height: 18px;
+  background: rgba(0,0,0,0.1);
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 15px 0;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(to right, #4da3ff, #5fffd7);
+  transition: width 0.6s ease;
+}
+
+/* Text */
+.progress-text {
+  font-size: 2rem;
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+/* Stats */
+.progress-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 20px;
+}
+
+.progress-stats .card {
+  padding: 20px;
+  border-radius: 16px;
+  text-align: center;
+  background: rgba(255,255,255,0.6);
+}
+
+body.dark .progress-stats .card {
+  background: rgba(20,20,60,0.6);
+}
+/* ---------- SETTINGS PAGE ---------- */
+.settings-page {
+  padding: 40px 50px;
+  max-width: 700px;
+}
+
+.settings-page h2 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.settings-page p {
+  opacity: 0.8;
+  margin-bottom: 30px;
+}
+
+.settings-section {
+  margin-bottom: 30px;
+}
+
+.settings-section h3 {
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+}
+
+#languageSelect {
+  padding: 10px;
+  border-radius: 12px;
+  border: none;
+}
+
+body.dark #languageSelect {
+  background: rgba(255,255,255,0.1);
+  color: white;
+}
+.developer-box {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 25px;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.developer-box h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #333;
+}
+
+.developer-content {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.developer-content img {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #4a90e2;
+}
+
+.developer-text h3 {
+  margin: 0;
+  color: #4a90e2;
+}
+
+.developer-text p {
+  color: #555;
+  line-height: 1.6;
+}
+
+.skills {
+  margin-top: 10px;
+  color: #333;
+}

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Progress | StudyPlanner</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body class="light">
+
+<header class="navbar">
+  <h1 class="logo" data-key="logo">StudyPlanner</h1>
+  <nav>
+    <a href="dashboard.html" data-key="navDashboard">Dashboard</a>
+    <a href="planner.html" data-key="navPlanner">Study Plan</a>
+    <a href="progress.html" class="active" data-key="navProgress">Progress</a>
+    <a href="settings.html" data-key="navSettings">Settings</a>
+    <button id="themeToggleHeader">🌙</button>
+  </nav>
+</header>
+
+<main class="progress-page">
+  <h2 data-key="progressTitle">Your Study Progress</h2>
+  <p data-key="progressIntro">Consistency today creates success tomorrow.</p>
+
+  <div class="progress-card">
+    <h3 data-key="overallCompletion">Overall Completion</h3>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <p class="progress-text" id="progressText">0%</p>
+    <p id="progressMessage"></p>
+  </div>
+
+  <div class="progress-stats">
+    <div class="card"><h4 data-key="totalTasks">Total Tasks</h4><p id="totalTasks">0</p></div>
+    <div class="card"><h4 data-key="completedTasks">Completed</h4><p id="completedTasks">0</p></div>
+    <div class="card"><h4 data-key="remainingTasks">Remaining</h4><p id="remainingTasks">0</p></div>
+  </div>
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded",()=>{
+  const body=document.body;
+  const themeHeaderBtn=document.getElementById("themeToggleHeader");
+
+  const translations={
+    en:{logo: "StudyPlanner", navDashboard:"Dashboard", navPlanner:"Study Plan", navProgress:"Progress", navSettings:"Settings",
+        progressTitle:"Your Study Progress", progressIntro:"Consistency today creates success tomorrow.",
+        overallCompletion:"Overall Completion", totalTasks:"Total Tasks", completedTasks:"Completed", remainingTasks:"Remaining"},
+    fr:{logo:"Planificateur", navDashboard:"Tableau de bord", navPlanner:"Plan d'étude", navProgress:"Progrès", navSettings:"Paramètres",
+        progressTitle:"Votre progression", progressIntro:"La constance aujourd'hui crée le succès de demain.",
+        overallCompletion:"Achèvement global", totalTasks:"Tâches totales", completedTasks:"Terminées", remainingTasks:"Restantes"},
+    es:{logo:"Planificador", navDashboard:"Tablero", navPlanner:"Plan de estudio", navProgress:"Progreso", navSettings:"Configuración",
+        progressTitle:"Tu progreso", progressIntro:"La consistencia de hoy crea éxito mañana.",
+        overallCompletion:"Completado general", totalTasks:"Tareas totales", completedTasks:"Completadas", remainingTasks:"Pendientes"}
+  };
+
+  let savedTheme=localStorage.getItem("theme")||"light";
+  let savedLang=localStorage.getItem("language")||"en";
+  body.classList.remove("light","dark");
+  body.classList.add(savedTheme);
+  themeHeaderBtn.textContent=savedTheme==="dark"?"☀️":"🌙";
+
+  function updateLanguage(lang){
+    document.querySelectorAll("[data-key]").forEach(el=>{
+      const key=el.getAttribute("data-key");
+      if(translations[lang][key]) el.innerText=translations[lang][key];
+    });
+  }
+  updateLanguage(savedLang);
+
+  themeHeaderBtn.addEventListener("click",()=>{
+    const isLight=body.classList.contains("light");
+    body.classList.remove(isLight?"light":"dark");
+    body.classList.add(isLight?"dark":"light");
+    localStorage.setItem("theme",isLight?"dark":"light");
+    themeHeaderBtn.textContent=isLight?"☀️":"🌙";
+  });
+
+  // ---- PROGRESS LOGIC ----
+  const tasks=JSON.parse(localStorage.getItem("tasks"))||[];
+  const total=tasks.length;
+  const completed=tasks.filter(t=>t.completed).length;
+  const remaining=total-completed;
+  const percent=total===0?0:Math.round((completed/total)*100);
+
+  document.getElementById("totalTasks").textContent=total;
+  document.getElementById("completedTasks").textContent=completed;
+  document.getElementById("remainingTasks").textContent=remaining;
+  document.getElementById("progressFill").style.width=percent+"%";
+  document.getElementById("progressText").textContent=percent+"%";
+
+  const message=document.getElementById("progressMessage");
+  if(percent===0) message.textContent="Start planning today. Every step matters ";
+  else if(percent<50) message.textContent="Good start! Keep building consistency ";
+  else if(percent<80) message.textContent="Great work! You are on the right track ";
+  else message.textContent="Excellent discipline! Keep it up ";
+
+});
+</script>
+</body>
+</html>
